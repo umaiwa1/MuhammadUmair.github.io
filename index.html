@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Umair — DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a0f1a;
+  --navy-2:#0f172a;
+  --navy-3:#1e293b;
+  --navy-4:#334155;
+  --amber:#f59e0b;
+  --amber-dim:#b45309;
+  --amber-glow:#fef3c7;
+  --text:#e2e8f0;
+  --text-muted:#94a3b8;
+  --text-dim:#64748b;
+  --border:#1e293b;
+  --border-strong:#334155;
+  --radius:8px;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--font-body);line-height:1.7;font-size:16px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--amber);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.875rem;font-weight:400;letter-spacing:0.02em;transition:color 0.2s}
+.nav-links a:hover{color:var(--amber)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--text);font-size:1.25rem}
+
+/* SECTIONS */
+section{max-width:1100px;margin:0 auto;padding:5rem 2rem}
+
+/* HERO */
+.hero-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;position:relative;overflow:hidden}
+.hero-section::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.8rem;color:var(--amber);letter-spacing:0.15em;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--amber)}
+.hero-name{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;letter-spacing:-0.04em;line-height:1.0;color:#f8fafc;margin-bottom:0.5rem}
+.hero-title{font-family:var(--font-display);font-size:clamp(1.25rem,3vw,2rem);font-weight:300;color:var(--amber);letter-spacing:-0.02em;margin-bottom:1.5rem}
+.hero-bio{max-width:560px;color:var(--text-muted);font-size:1rem;line-height:1.75;margin-bottom:2.5rem}
+
+/* PIPELINE */
+.pipeline{display:flex;align-items:center;gap:0;margin-bottom:3rem;flex-wrap:wrap;gap:0}
+.pipe-step{display:flex;align-items:center}
+.pipe-node{background:var(--navy-3);border:1px solid var(--border-strong);border-radius:6px;padding:0.4rem 0.9rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);white-space:nowrap;transition:all 0.3s}
+.pipe-node.active{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,0.08)}
+.pipe-arrow{padding:0 0.4rem;color:var(--border-strong);font-size:0.75rem;font-family:var(--font-mono)}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--amber);color:#0a0f1a;padding:0.65rem 1.6rem;border-radius:var(--radius);font-weight:600;font-size:0.875rem;text-decoration:none;font-family:var(--font-display);letter-spacing:0.01em;transition:background 0.2s}
+.btn-primary:hover{background:#fbbf24}
+.btn-outline{border:1px solid var(--border-strong);color:var(--text-muted);padding:0.65rem 1.6rem;border-radius:var(--radius);font-weight:400;font-size:0.875rem;text-decoration:none;font-family:var(--font-display);transition:all 0.2s}
+.btn-outline:hover{border-color:var(--amber);color:var(--amber)}
+
+/* SECTION HEADER */
+.section-label{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.15em;color:var(--amber);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem}
+.section-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--amber)}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;letter-spacing:-0.03em;color:#f8fafc;margin-bottom:3rem;line-height:1.15}
+.divider{height:1px;background:var(--border);margin-bottom:0}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:var(--text-muted);margin-bottom:1rem;font-size:0.95rem;line-height:1.8}
+.skills-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.skill-group-label{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;color:var(--text-dim);margin-bottom:0.6rem;text-transform:uppercase}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{background:var(--navy-3);border:1px solid var(--border-strong);color:var(--text-muted);padding:0.25rem 0.7rem;border-radius:4px;font-family:var(--font-mono);font-size:0.72rem;transition:all 0.2s}
+.skill-tag:hover{border-color:var(--amber);color:var(--amber)}
+.skill-tag.highlight{border-color:rgba(245,158,11,0.4);color:var(--amber);background:rgba(245,158,11,0.06)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;padding:2rem 0;border-top:1px solid var(--border)}
+.exp-item:last-child{border-bottom:1px solid var(--border)}
+.exp-meta{}
+.exp-date{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:0.4rem}
+.exp-badge{display:inline-block;font-size:0.7rem;font-family:var(--font-mono);padding:0.2rem 0.6rem;border-radius:4px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:var(--amber)}
+.exp-company{font-family:var(--font-display);font-size:1.0rem;font-weight:600;color:#f8fafc;margin-bottom:0.2rem}
+.exp-role{font-size:0.8rem;color:var(--amber);font-family:var(--font-mono)}
+.exp-content{}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.exp-bullets li{font-size:0.9rem;color:var(--text-muted);padding-left:1.1rem;position:relative;line-height:1.65}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--amber);font-size:0.7rem;top:3px}
+
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{background:var(--navy-2);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:border-color 0.2s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber) 0%,transparent 100%);opacity:0;transition:opacity 0.3s}
+.project-card:hover{border-color:var(--border-strong)}
+.project-card:hover::before{opacity:1}
+.project-title{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#f8fafc;margin-bottom:0.4rem}
+.project-sub{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);margin-bottom:1rem;letter-spacing:0.05em}
+.project-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.25rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.project-tag{font-family:var(--font-mono);font-size:0.65rem;color:var(--amber);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);padding:0.2rem 0.55rem;border-radius:4px}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cert-card{background:var(--navy-2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color 0.2s}
+.cert-card:hover{border-color:var(--border-strong)}
+.cert-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cert-icon.aws{background:rgba(245,158,11,0.15);color:var(--amber)}
+.cert-icon.azure{background:rgba(59,130,246,0.15);color:#60a5fa}
+.cert-icon.other{background:rgba(100,116,139,0.15);color:var(--text-dim)}
+.cert-name{font-size:0.875rem;font-weight:500;color:var(--text);font-family:var(--font-display);margin-bottom:0.2rem;line-height:1.35}
+.cert-issuer{font-family:var(--font-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:0.05em}
+
+/* CONTACT */
+.contact-inner{max-width:560px}
+.contact-tagline{color:var(--text-muted);font-size:0.95rem;margin-bottom:2.5rem;line-height:1.8}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:0.9rem 1.25rem;background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:all 0.2s;color:var(--text-muted)}
+.contact-link:hover{border-color:var(--amber);color:var(--amber)}
+.contact-link-icon{width:32px;height:32px;border-radius:6px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;color:var(--amber)}
+.contact-link-text span{display:block}
+.contact-link-text .label{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);letter-spacing:0.08em;margin-bottom:0.1rem}
+.contact-link-text .value{font-size:0.875rem;font-family:var(--font-display);font-weight:500}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);text-align:center;padding:2rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:var(--navy-2);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1.25rem;z-index:99}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .exp-item{grid-template-columns:1fr;gap:0.75rem}
+  .project-grid{grid-template-columns:1fr}
+  .pipeline{gap:0.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">MU /</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section" id="home">
+  <div class="hero-eyebrow">DevOps Engineer</div>
+  <h1 class="hero-name">Muhammad<br/>Umair</h1>
+  <div class="hero-title">AWS · Terraform · Kubernetes</div>
+  <p class="hero-bio">
+    Building scalable cloud infrastructure with modular IaC, orchestrated containers, and
+    automated pipelines. Cut provisioning errors by 70% and CI/CD costs by 30% at SkyOps.
+  </p>
+  <div class="pipeline" id="pipeline">
+    <div class="pipe-step"><div class="pipe-node active">Code</div></div>
+    <div class="pipe-arrow">──▸</div>
+    <div class="pipe-step"><div class="pipe-node">Build</div></div>
+    <div class="pipe-arrow">──▸</div>
+    <div class="pipe-step"><div class="pipe-node">Test</div></div>
+    <div class="pipe-arrow">──▸</div>
+    <div class="pipe-step"><div class="pipe-node">Deploy</div></div>
+    <div class="pipe-arrow">──▸</div>
+    <div class="pipe-step"><div class="pipe-node">Monitor</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="https://linkedin.com/in/umair29" target="_blank" class="btn-outline">LinkedIn ↗</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        DevOps Engineer with 1.5 years of hands-on cloud experience at SkyOps, where I specialise in
+        AWS infrastructure automation, containerisation, and CI/CD pipeline engineering.
+      </p>
+      <p>
+        I build event-driven, self-hosted GitHub Actions runner setups using EC2 Auto Scaling and Launch
+        Templates — cutting idle infrastructure spend without sacrificing pipeline responsiveness.
+      </p>
+      <p>
+        Full-stack observability is non-negotiable for me: Prometheus, Grafana, and CloudWatch give
+        production teams the visibility they need to ship with confidence.
+      </p>
+      <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--text-dim)">
+        🎓 BS Software Engineering · International Islamic University, Islamabad<br/>
+        📍 Islamabad, Pakistan &nbsp;·&nbsp; 📧 mumair.realone@gmail.com
+      </p>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-label">Cloud Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">AWS</span>
+          <span class="skill-tag">Azure</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Containers & Orchestration</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Kubernetes (EKS)</span>
+          <span class="skill-tag">ECS</span>
+          <span class="skill-tag highlight">Docker</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Infrastructure as Code</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Terraform</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">CI/CD & Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">GitHub Actions</span>
+          <span class="skill-tag">GitLab CI/CD</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">DevSecOps</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Monitoring & Observability</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">Grafana</span>
+          <span class="skill-tag">CloudWatch</span>
+          <span class="skill-tag">CloudTrail</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Languages & Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">Work History</div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Jun 2025 – Present</div>
+        <div class="exp-badge">Full-time</div>
+        <br/><br/>
+        <div class="exp-company">SkyOps</div>
+        <div class="exp-role">DevOps Engineer</div>
+        <br/>
+        <div class="exp-date" style="margin-top:0">Feb 2025 – May 2025</div>
+        <div class="exp-badge">Internship</div>
+      </div>
+      <div class="exp-content">
+        <ul class="exp-bullets">
+          <li>Engineered modular, reusable Terraform templates for AWS infrastructure provisioning — cutting manual configuration errors by 70% and accelerating deployment across all environments.</li>
+          <li>Reduced CI/CD infrastructure costs by 30% by architecting event-driven, self-hosted GitHub Actions runners via EC2 Auto Scaling Groups and Launch Templates, eliminating idle runner spend.</li>
+          <li>Designed and maintained highly available AWS architectures across 3+ environments (dev, staging, production) spanning ECS, EKS, VPC, and Auto Scaling Groups.</li>
+          <li>Built end-to-end CI/CD pipelines with GitHub Actions and GitLab CI/CD, cutting average deployment cycle by 40%.</li>
+          <li>Established full-stack observability with Prometheus, Grafana, and CloudWatch across 5+ production services, reducing mean time to detection (MTTD).</li>
+          <li>Containerised 10+ applications with Docker and orchestrated workloads on ECS and EKS, improving release consistency.</li>
+          <li>Secured secrets via AWS Secrets Manager across 3+ environments, eliminating plaintext credential exposure in all CI/CD pipelines.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2024 – Feb 2025</div>
+        <div class="exp-badge">Training</div>
+        <br/><br/>
+        <div class="exp-company">TEVTA</div>
+        <div class="exp-role">Cloud Computing Trainee</div>
+      </div>
+      <div class="exp-content">
+        <ul class="exp-bullets">
+          <li>Studied and practised 10+ core AWS services including EC2, VPC, S3, IAM, RDS, Route 53, CloudWatch, EKS, and ECS through structured lab exercises.</li>
+          <li>Provisioned cloud infrastructure using Terraform, applying IaC fundamentals to deploy repeatable, version-controlled environments.</li>
+          <li>Explored cloud cost management, basic networking, and IAM security concepts through a structured cloud computing curriculum.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2022 – Feb 2023</div>
+        <div class="exp-badge">Internship</div>
+        <br/><br/>
+        <div class="exp-company">Contour Software</div>
+        <div class="exp-role">Cloud Engineer Intern</div>
+      </div>
+      <div class="exp-content">
+        <ul class="exp-bullets">
+          <li>Assisted in deploying and configuring AWS infrastructure (EC2, S3, RDS) under senior architect guidance, gaining foundational exposure to production cloud environments.</li>
+          <li>Learned and applied Terraform scripts for infrastructure provisioning, reducing manual configuration steps during deployment.</li>
+          <li>Supported monitoring setup using CloudWatch and CloudTrail, and assisted with IAM policy configuration and basic VPC networking.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Featured Work</div>
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-title">Multi-Service SaaS Platform</div>
+      <div class="project-sub">Cloud Deployment</div>
+      <div class="project-desc">
+        Containerised and launched a multi-service application — REST API, async worker, and third-party
+        messaging integration — on a self-hosted Coolify instance connected to an external PostgreSQL database.
+        Configured Route 53 DNS routing and GitHub Actions for automated builds with branch-based auto-redeploy.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Docker</span>
+        <span class="project-tag">Coolify</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">Route 53</span>
+        <span class="project-tag">GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Cloud-Native API Platform</div>
+      <div class="project-sub">AWS Deployment</div>
+      <div class="project-desc">
+        Provisioned and released a multi-package backend API and React frontend across staging and production
+        on AWS Elastic Beanstalk (Amazon Linux 2023). Configured EB environment settings, platform versioning,
+        and a full CI/CD pipeline with rollback strategy and environment promotion workflows.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Elastic Beanstalk</span>
+        <span class="project-tag">Docker</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">Multi-env</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Certifications</div>
+  <div class="section-title">Achievements</div>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon aws">☁</div>
+      <div>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon azure">◆</div>
+      <div>
+        <div class="cert-name">AZ-900: Microsoft Azure Fundamentals</div>
+        <div class="cert-issuer">Microsoft</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon aws">☁</div>
+      <div>
+        <div class="cert-name">AWS Technology Architecting</div>
+        <div class="cert-issuer">Training / Course</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon other">◉</div>
+      <div>
+        <div class="cert-name">Cloud Solution Architecture</div>
+        <div class="cert-issuer">PSEB</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="section-title">Get In Touch</div>
+  <div class="contact-inner">
+    <p class="contact-tagline">
+      Open to DevOps and cloud engineering roles. Reach out via email or LinkedIn.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:mumair.realone@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉</div>
+        <div class="contact-link-text">
+          <span class="label">Email</span>
+          <span class="value">mumair.realone@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+923473498650" class="contact-link">
+        <div class="contact-link-icon">☎</div>
+        <div class="contact-link-text">
+          <span class="label">Phone</span>
+          <span class="value">(+92) 347 3498650</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/umair29" target="_blank" class="contact-link">
+        <div class="contact-link-icon">in</div>
+        <div class="contact-link-text">
+          <span class="label">LinkedIn</span>
+          <span class="value">linkedin.com/in/umair29</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Muhammad Umair · DevOps Engineer · Islamabad, Pakistan
+</footer>
+
+<script>
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+const nodes = document.querySelectorAll('.pipe-node');
+let step = 0;
+setInterval(() => {
+  nodes.forEach(n => n.classList.remove('active'));
+  nodes[step].classList.add('active');
+  step = (step + 1) % nodes.length;
+}, 1200);
+</script>
+</body>
+</html>
